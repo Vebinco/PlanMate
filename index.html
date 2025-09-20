@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlanMate - Study Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-calendar-check"></i>
+                <h1>PlanMate</h1>
+            </div>
+        </header>
+
+        <!-- Input Form -->
+        <section class="input-section">
+            <div class="form-container">
+                <h2>Add New Task</h2>
+                <form id="taskForm" class="task-form">
+                    <div class="form-group">
+                        <label for="taskName">Task Name</label>
+                        <input type="text" id="taskName" placeholder="Enter task name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea id="taskDescription" placeholder="Enter task description"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="taskDate">Date</label>
+                            <input type="date" id="taskDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskTime">Time</label>
+                            <input type="time" id="taskTime" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i>
+                        Add Task
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Email Settings Section -->
+        <section class="email-section">
+            <div class="email-container">
+                <h2 class="email-title">
+                    <i class="fas fa-envelope"></i>
+                    Email Notifications
+                </h2>
+                <div class="email-settings">
+                    <div class="email-input-group">
+                        <label for="userEmail">Email Address</label>
+                        <input type="email" id="userEmail" placeholder="Enter your email for task reminders">
+                        <button type="button" id="saveEmailBtn" class="btn btn-primary">
+                            <i class="fas fa-save"></i>
+                            Save Email
+                        </button>
+                        <button type="button" id="testEmailBtn" class="btn btn-secondary">
+                            <i class="fas fa-paper-plane"></i>
+                            Test Email
+                        </button>
+                    </div>
+                    <div class="notification-settings">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="emailNotifications" checked>
+                            <span class="checkmark"></span>
+                            Enable email notifications
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="dailyReminders" checked>
+                            <span class="checkmark"></span>
+                            Daily task reminders
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+            </div>
+        </section>
+
+        <!-- Task Sections -->
+        <main class="main-content">
+            <!-- Today's Tasks -->
+            <section class="task-section">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-day"></i>
+                    Today's Tasks
+                </h2>
+                <div id="todayTasks" class="task-list">
+                    <!-- Tasks will be dynamically added here -->
+                </div>
+            </section>
+
+            <!-- This Week's Tasks -->
+            <section class="task-section">
+                <h2 class="section-title">
+                    <i class="fas fa-calendar-week"></i>
+                    This Week's Tasks
+                </h2>
+                <div id="weekTasks" class="task-list">
+                    <!-- Tasks will be dynamically added here -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Edit Task Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Task</h3>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editForm" class="task-form">
+                <div class="form-group">
+                    <label for="editTaskName">Task Name</label>
+                    <input type="text" id="editTaskName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editTaskDescription">Description</label>
+                    <textarea id="editTaskDescription"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editTaskDate">Date</label>
+                        <input type="date" id="editTaskDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editTaskTime">Time</label>
+                        <input type="time" id="editTaskTime" required>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelEdit">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
